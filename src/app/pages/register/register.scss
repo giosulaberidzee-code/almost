@@ -1,0 +1,77 @@
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+}
+
+.register-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 480px;
+
+  h2 { text-align: center; font-size: 1.8rem; margin-bottom: 4px; }
+  .subtitle { text-align: center; color: #888; margin-bottom: 24px; }
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  .form-group { flex: 1; }
+}
+
+.form-group {
+  margin-bottom: 16px;
+  label { display: block; font-weight: 500; margin-bottom: 6px; font-size: 0.9rem; }
+  input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    box-sizing: border-box;
+    &:focus { border-color: #e8572a; }
+  }
+  small { color: #888; font-size: 0.8rem; line-height: 1.6; }
+}
+
+.password-input {
+  position: relative;
+  input { width: 100%; box-sizing: border-box; }
+  span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; }
+}
+
+.btn-submit {
+  width: 100%;
+  background: #e8572a;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  &:disabled { opacity: 0.7; cursor: not-allowed; }
+}
+
+.error {
+  background: #fee;
+  color: #c00;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.signin-link {
+  text-align: center;
+  margin-top: 16px;
+  color: #666;
+  a { color: #e8572a; font-weight: 600; text-decoration: none; }
+}

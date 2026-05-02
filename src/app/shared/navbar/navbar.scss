@@ -1,0 +1,55 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 60px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &-brand a {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #e8572a;
+    text-decoration: none;
+  }
+
+  &-links {
+    display: flex;
+    gap: 24px;
+    a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      &.active { color: #e8572a; }
+    }
+  }
+
+  &-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    a { text-decoration: none; color: #333; }
+  }
+
+  .btn-signup {
+    background: #e8572a;
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .btn-logout {
+    background: none;
+    border: 1px solid #e8572a;
+    color: #e8572a;
+    padding: 7px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+}
