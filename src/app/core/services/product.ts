@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Product } from '../models/product.model';
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
@@ -9,26 +8,24 @@ export class ProductService {
 
   constructor(private http: HttpClient) {}
 
-  getProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.apiUrl}/products`, {
-      headers : {
-         'X-API-KEY' : "87c99c38-b047-482f-85bc-3bab86bf4478"
-      }
-    });
+  getProducts(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/products`);
   }
 
-  getProductById(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this.apiUrl}/products/${id}`);
+  getProductById(id: number): Observable<any> {
+    return this.http.get(`${this.apiUrl}/products/${id}`);
   }
 
   filterProducts(filters: {
-    categoryId?: number;
-    isVegetarian?: boolean;
-    spiciness?: number;
-    minRating?: number;
-    minPrice?: number;
-    maxPrice?: number;
-    search?: string;
+    Query?: string;
+    Vegetarian?: boolean;
+    Spiciness?: number;
+    Rate?: number;
+    MinPrice?: number;
+    MaxPrice?: number;
+    CategoryId?: number;
+    Take?: number;
+    Page?: number;
   }): Observable<any> {
     let params = new HttpParams();
     Object.entries(filters).forEach(([key, value]) => {

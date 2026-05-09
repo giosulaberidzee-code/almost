@@ -25,7 +25,7 @@ export class MenuComponent {
   ];
 
   search = '';
-  selectedCategories: number[] = [];
+  selectedCategoryId: number | null = null;
   vegetarianOnly = false;
   spiciness = 0;
   minRating = 0;
@@ -46,31 +46,47 @@ export class MenuComponent {
     this.api.getProducts().subscribe({
       next: (resp: any) => {
         this.productArr = resp.data.products;
-        console.log('first product:', this.productArr[0]);
         this.filteredProducts = [...this.productArr];
         this.totalPages = Math.ceil(this.filteredProducts.length / this.pageSize);
         this.pagedProducts = this.filteredProducts.slice(0, this.pageSize);
         this.cdr.detectChanges();
       },
-      error: (err) => {
-        console.error('error:', err);
-      }
+      error: (err) => console.error('error:', err)
     });
   }
 
   applyFilters() {
-    this.currentPage = 1;
-    this.filteredProducts = this.productArr.filter(p => {
-      const matchSearch = !this.search || p.name.toLowerCase().includes(this.search.toLowerCase());
-      const matchVeg = this.vegetarianOnly ? p.isVegetarian : true;
-      const matchSpicy = this.spiciness > 0 ? p.spiciness === this.spiciness : true;
-      const matchRating = p.rating >= this.minRating;
-      const matchPrice = p.price >= this.minPrice && p.price <= this.maxPrice;
-      const matchCat = this.selectedCategories.length > 0 ? this.selectedCategories.includes(p.categoryId) : true;
-      return matchSearch && matchVeg && matchSpicy && matchRating && matchPrice && matchCat;
-    });
-    this.totalPages = Math.ceil(this.filteredProducts.length / this.pageSize);
-    this.updatePage();
+    const hasFilters = this.search || this.vegetarianOnly ||
+      this.spiciness > 0 || this.minRating > 0 ||
+      this.minPrice > 0 || this.maxPrice < 500 ||
+      this.selectedCategoryId;
+
+    if (hasFilters) {
+      const filters: any = {};
+      if (this.search) filters.Query = this.search;
+      if (this.vegetarianOnly) filters.Vegetarian = true;
+      if (this.spiciness > 0) filters.Spiciness = this.spiciness;
+      if (this.minRating > 0) filters.Rate = this.minRating;
+      if (this.minPrice > 0) filters.MinPrice = this.minPrice;
+      if (this.maxPrice < 500) filters.MaxPrice = this.maxPrice;
+      if (this.selectedCategoryId) filters.CategoryId = this.selectedCategoryId;
+
+      this.api.filterProducts(filters).subscribe({
+        next: (resp: any) => {
+          this.filteredProducts = resp.data?.products || resp.products || [];
+          this.currentPage = 1;
+          this.totalPages = Math.ceil(this.filteredProducts.length / this.pageSize);
+          this.updatePage();
+          this.cdr.detectChanges();
+        },
+        error: (err) => console.error(err)
+      });
+    } else {
+      this.filteredProducts = [...this.productArr];
+      this.currentPage = 1;
+      this.totalPages = Math.ceil(this.filteredProducts.length / this.pageSize);
+      this.updatePage();
+    }
   }
 
   updatePage() {
@@ -95,15 +111,21 @@ export class MenuComponent {
   }
 
   toggleCategory(id: number) {
-    const idx = this.selectedCategories.indexOf(id);
-    if (idx > -1) this.selectedCategories.splice(idx, 1);
-    else this.selectedCategories.push(id);
+    if (this.selectedCategoryId === id) {
+      this.selectedCategoryId = null;
+    } else {
+      this.selectedCategoryId = id;
+    }
     this.applyFilters();
+  }
+
+  isSelected(id: number): boolean {
+    return this.selectedCategoryId === id;
   }
 
   clearFilters() {
     this.search = '';
-    this.selectedCategories = [];
+    this.selectedCategoryId = null;
     this.vegetarianOnly = false;
     this.spiciness = 0;
     this.minRating = 0;

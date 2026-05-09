@@ -8,17 +8,17 @@
         [(ngModel)]="search" (input)="applyFilters()" />
     </div>
 
-    <div class="filter-group">
-      <label>Categories</label>
-      @for (cat of categories; track cat.id) {
-        <div class="checkbox-item">
-          <input type="checkbox" [id]="'cat-'+cat.id"
-            (change)="toggleCategory(cat.id)"
-            [checked]="selectedCategories.includes(cat.id)" />
-          <label [for]="'cat-'+cat.id">{{ cat.name }}</label>
-        </div>
-      }
+<div class="filter-group">
+  <label>Categories</label>
+  @for (cat of categories; track cat.id) {
+    <div class="checkbox-item">
+      <input type="checkbox" [id]="'cat-'+cat.id"
+        (change)="toggleCategory(cat.id)"
+        [checked]="isSelected(cat.id)" />
+      <label [for]="'cat-'+cat.id">{{ cat.name }}</label>
     </div>
+  }
+</div>
 
     <div class="filter-group">
       <div class="vegetarian-toggle">
@@ -74,8 +74,11 @@
             <div class="desc">{{ item.description }}</div>
             <div class="rating">
               <span class="star">⭐</span>
-              <span>{{ item.rating }}</span>
+              <span>{{ item.rate }}</span>
             </div>
+            @if (item.spiciness > 0) {
+              <div class="spicy">🌶️ Spiciness: {{ item.spiciness }}/5</div>
+            }
             <div class="price">${{ item.price }}.00</div>
             <button class="btn">Add to Cart</button>
           </div>

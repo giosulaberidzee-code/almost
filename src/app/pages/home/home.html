@@ -1,4 +1,5 @@
 <section class="hero">
+  <div class="hero-overlay"></div>
   <div class="hero-content">
     <h1>Delicious Food Delivered to Your Door</h1>
     <p>Fresh ingredients, authentic flavors, fast delivery</p>
@@ -9,15 +10,28 @@
 <section class="popular">
   <h2>Popular Dishes</h2>
   <div class="popular-grid">
-    <div class="popular-card">
-      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400" alt="Croissant" />
-    </div>
-    <div class="popular-card">
-      <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400" alt="Ice cream" />
-    </div>
-    <div class="popular-card">
-      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400" alt="Dessert" />
-    </div>
+    @if (popularProducts.length > 0) {
+      @for (item of popularProducts; track item.id) {
+        <div class="popular-card">
+          <img [src]="item.image" [alt]="item.name" />
+          <div class="popular-info">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <span class="price">${{ item.price }}.00</span>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="popular-card">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400" alt="Croissant" />
+      </div>
+      <div class="popular-card">
+        <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400" alt="Ice cream" />
+      </div>
+      <div class="popular-card">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400" alt="Dessert" />
+      </div>
+    }
   </div>
 </section>
 
@@ -27,7 +41,7 @@
     <div class="story-text">
       <h2>Our Story</h2>
       <p>At Foodie, we believe that great food brings people together. Our chefs use only the freshest ingredients to create dishes that delight your taste buds and warm your heart.</p>
-      <p>From traditional recipes passed down through generations to innovative modern cuisine, every dish is crafted with passion and care.</p>
+      <p>From traditional recipes passed down through generations to innovative modern cuisine, every dish is crafted with passion and care. We're committed to delivering not just meals, but memorable dining experiences right to your door.</p>
       <a routerLink="/menu" class="btn-explore">Explore Our Menu</a>
     </div>
   </div>
